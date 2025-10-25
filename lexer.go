@@ -96,9 +96,9 @@ func tokenizeLine(line string, lineNo int) ([]Token, *Token) {
 
 		// Agrupadores y operadores
 		switch ch {
-		case '{', '}', '(', ')', '[', ']':
+		case '{', '}', '(', ')', '[', ']', ',', ';', ':':
 			tokens = append(tokens, Token{"GROUP", string(ch), lineNo, col})
-		case '+', '-', '*', '/', '=', '<', '>', '!':
+		case '+', '-', '*', '/', '%', '=', '<', '>', '!':
 			tokens = append(tokens, Token{"OPERATOR", string(ch), lineNo, col})
 		default:
 			errTok := Token{"ERROR_UNKNOWN", string(ch), lineNo, col}

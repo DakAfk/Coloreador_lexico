@@ -1,8 +1,15 @@
+// Programa factorial simple
 package main
 
-func main() {
-	var x = 10
-	if x > 5 {
-		return
+func factorial(n int) int {
+	if n == 1 {
+		return 1
+	} else {
+		return n * factorial(n-1)
 	}
+}
+
+func main() {
+	var num = 5
+	println("El factorial es:", factorial(num))
 }
